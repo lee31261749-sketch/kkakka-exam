@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>까까 시험출제소 · 용곡중 1학년 2학기 기말고사</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>까까 시험출제소 · 용곡중 1학년 2학기 기말고사</h1>
+        <p>2026.12.14~17.</p>
+      </div>
+      <span class="header-status" id="examStatus">시험지 대기</span>
+    </header>
+
+    <div class="workspace">
+      <aside class="settings-panel" aria-label="시험지 설정">
+        <section class="control-section student-name-section">
+          <label class="field-label" for="studentName">이름</label>
+          <input class="text-input" id="studentName" type="text" autocomplete="off" maxlength="10" placeholder="이름 (선택)">
+        </section>
+        <section class="control-section">
+          <div class="section-heading">
+            <h2>과목</h2>
+            <label class="check-label all-subjects">
+              <input type="checkbox" id="selectAll" checked>
+              <span>전체 선택</span>
+            </label>
+          </div>
+          <div class="subject-grid" id="subjectList"></div>
+        </section>
+
+        <section class="control-section">
+          <h2>문항 수</h2>
+          <div class="segmented count-options" id="countOptions" role="radiogroup" aria-label="문항 수">
+            <button type="button" class="segment" data-count="10" role="radio" aria-checked="false">10</button>
+            <button type="button" class="segment" data-count="15" role="radio" aria-checked="false">15</button>
+            <button type="button" class="segment active" data-count="20" role="radio" aria-checked="true">20</button>
+            <button type="button" class="segment" data-count="25" role="radio" aria-checked="false">25</button>
+            <button type="button" class="segment" data-count="30" role="radio" aria-checked="false">30</button>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <h2>난이도</h2>
+          <div class="segmented difficulty-options" role="radiogroup" aria-label="난이도">
+            <button type="button" class="segment" data-difficulty="easy" role="radio" aria-checked="false">쉬움</button>
+            <button type="button" class="segment active" data-difficulty="normal" role="radio" aria-checked="true">보통</button>
+            <button type="button" class="segment" data-difficulty="hard" role="radio" aria-checked="false">어려움</button>
+          </div>
+        </section>
+
+        <section class="control-section switch-row">
+          <div><h2>빈출만</h2><p>핵심 문항만 출제합니다</p></div>
+          <label class="switch">
+            <input type="checkbox" id="hotOnly" aria-label="빈출 문항만 출제">
+            <span aria-hidden="true"></span>
+          </label>
+        </section>
+
+        <section class="control-section">
+          <label class="field-label" for="seedInput">시험지 번호 (seed)</label>
+          <input class="text-input" id="seedInput" type="text" inputmode="numeric" autocomplete="off">
+        </section>
+
+        <section class="control-section check-stack">
+          <label class="check-label"><input type="checkbox" id="groupBySubject"><span>과목별로 묶기</span></label>
+          <label class="check-label"><input type="checkbox" id="includeAnswers" checked><span>정답·풀이 포함</span></label>
+        </section>
+
+        <div class="action-stack">
+          <button type="button" class="primary-button" id="makeExam">시험지 만들기</button>
+          <div class="action-row">
+            <button type="button" class="secondary-button" id="shuffleExam">다시 섞기</button>
+            <button type="button" class="secondary-button" id="printExam">PDF로 저장</button>
+          </div>
+          <p class="print-tip">인쇄 창에서 대상 → 'PDF로 저장' 선택</p>
+        </div>
+      </aside>
+
+      <section class="preview-area" aria-label="A4 시험지 미리보기">
+        <article class="paper" id="paper">
+          <header class="exam-header">
+            <p class="exam-kicker">2026학년도 2학기 2회고사 대비 모의평가 · 1학년 ○반 ○번 이름: <span id="studentNameOut"></span></p>
+            <dl class="exam-meta">
+              <div><dt>과목</dt><dd id="metaSubjects">-</dd></div>
+              <div><dt>문항 수</dt><dd id="metaCount">-</dd></div>
+              <div><dt>난이도</dt><dd id="metaDifficulty">보통</dd></div>
+              <div><dt>시험지 번호</dt><dd id="metaSeed">-</dd></div>
+            </dl>
+          </header>
+          <div class="questions" id="questionList" aria-live="polite"></div>
+          <section class="answer-section" id="answerSection" hidden></section>
+        </article>
+      </section>
+    </div>
+
+    <section class="dock" aria-label="까까 부대 도크" id="dock"></section>
+  </main>
+
+  <script src="dogs/sprites64.js"></script>
+  <script src="core/exam.js"></script>
+  <script src="subjects/math.js"></script>
+  <script src="subjects/korean.js"></script>
+  <script src="subjects/english.js"></script>
+  <script src="subjects/science.js"></script>
+  <script src="subjects/social.js"></script>
+  <script src="subjects/moral.js"></script>
+  <script src="subjects/techhome.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

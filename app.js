@@ -556,7 +556,21 @@
   initSubjects();
   setupControls();
   initDock();
+  setupOnlyMode();
   makeExam();
+
+  // <body data-only="techhome"> (giga.html) → 한 과목 전용 문제집: 과목 고르기 숨김, 맨 아래 '다음 세트'로 끝없이 새 문제
+  function setupOnlyMode() {
+    const only=document.body.dataset.only;
+    if (!only || !EXAM.SUBJECTS[only]) return;
+    document.querySelectorAll('.subject-checkbox').forEach(function (input) { input.checked=input.value===only; });
+    $('#subjectList').closest('.control-section').hidden=true;
+    $('#shuffleExam').textContent='새 세트';
+    const next=document.createElement('button');
+    next.type='button'; next.className='primary-button next-set'; next.textContent='다음 세트 풀기 ▶';
+    next.addEventListener('click',function () { $('#shuffleExam').click(); $('#paper').scrollIntoView({behavior:'smooth'}); });
+    $('#questionList').after(next);
+  }
 
   function normalizeAnswer(s) {
     let normalized=String(s==null?'':s).trim().toLowerCase();

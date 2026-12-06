@@ -145,6 +145,7 @@
       seed:state.seed,hotOnly:$('#hotOnly').checked
     });
     state.questions=result.questions || [];
+    if (document.body.dataset.only && EXAM.PRINT_UNIT_END) state.questions.sort(function (a,b) { return printOrder(a)-printOrder(b); });
     resetGrading();
     renderExam();
   }
@@ -205,6 +206,11 @@
     const marks=document.createElement('span');
     marks.className='question-marks';
     marks.textContent='난이도 '+levelName(question.level)+' · 빈출 '+'★'.repeat(question.hot||1);
+    if (document.body.dataset.only && EXAM.PRINT_PAGES) {
+      const src=document.createElement('span'); src.className='print-source';
+      src.textContent=question.page ? '프린트 '+question.page+'번째 장 · '+EXAM.PRINT_PAGES[question.page] : '교과서 보충 · '+question.unit;
+      marks.prepend(src);
+    }
     block.append(marks);
 
     const stem=document.createElement('p');
@@ -558,6 +564,9 @@
   initDock();
   setupOnlyMode();
   makeExam();
+
+  // 기가 페이지: 학습지 쪽 순서(1→18), 쪽 번호 없는 보충 문항은 같은 단원 마지막 쪽 뒤
+  function printOrder(q) { return q.page || ((EXAM.PRINT_UNIT_END[q.unit]||99)+0.5); }
 
   // <body data-only="techhome"> (giga.html) → 한 과목 전용 문제집: 과목 고르기 숨김, 맨 아래 '다음 세트'로 끝없이 새 문제
   function setupOnlyMode() {

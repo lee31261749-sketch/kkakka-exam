@@ -126,3 +126,4 @@ body[data-only] .action-row{margin:0}
 body[data-only] .grading-panel{grid-column:1;grid-row:2}
 body[data-only] .preview-area{grid-column:1;grid-row:3}
 body[data-only] .dock,body[data-only] .check-stack,body[data-only] .print-tip,body[data-only] .answer-section{display:none!important}
+.print-source{display:block;white-space:normal;text-align:left;color:var(--accent);font-weight:700;margin-bottom:2px}

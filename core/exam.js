@@ -221,7 +221,8 @@
         q: String(raw.q).trim(),
         a: ansStr,
         wrong: wrongUniq,
-        why: raw.why ? String(raw.why).trim() : ('정답은 ' + ansStr + '이다.')
+        why: raw.why ? String(raw.why).trim() : ('정답은 ' + ansStr + '이다.'),
+        page: raw.page || null
       };
       normalized.push(item);
       _factsBySubject[subjectKey].push(item);
@@ -231,6 +232,7 @@
     var gens = [];
 
     for (var idx = 0; idx < normalized.length; idx++) {
+      var genStart = gens.length;
       (function (fact, factIdx) {
         var point = formatPoint(fact.hot);
 
@@ -600,6 +602,11 @@
           }
         }
       })(normalized[idx], idx);
+      // 학습지 쪽 번호(page)를 이 fact에서 나온 문제에 붙인다 — 기가 페이지가 프린트 순서로 정렬·표시
+      if (normalized[idx].page) gens.slice(genStart).forEach(function (g) {
+        var make = g.make, page = normalized[idx].page;
+        g.make = function (rng, level) { var q = make(rng, level); if (q) q.page = page; return q; };
+      });
     }
 
     register(subjectKey, gens);

@@ -565,6 +565,7 @@
     if (!only || !EXAM.SUBJECTS[only]) return;
     document.querySelectorAll('.subject-checkbox').forEach(function (input) { input.checked=input.value===only; });
     $('#subjectList').closest('.control-section').hidden=true;
+    $('#includeAnswers').checked=false;
     $('#shuffleExam').textContent='새 세트';
     const next=document.createElement('button');
     next.type='button'; next.className='primary-button next-set'; next.textContent='다음 세트 풀기 ▶';

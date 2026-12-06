@@ -114,3 +114,15 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(49,94,232,.28);o
   .short-print-line{width:75%;height:8mm;margin-top:3mm;border-bottom:1px solid #7d8593}
   .answer-section{display:block}
 }
+/* 기가 전용(giga.html): 설정은 위에 가로로, 강아지 도크·정답·풀이 없음 */
+body[data-only] .app-shell{padding-bottom:24px}
+body[data-only] .workspace{grid-template-columns:minmax(0,1fr)}
+body[data-only] .settings-panel{grid-column:1;grid-row:1;position:static;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 20px;padding:10px 14px}
+body[data-only] .control-section{border:0;padding:0}
+body[data-only] .text-input{width:130px}
+body[data-only] .action-stack{padding:0;display:flex;gap:8px;align-items:center}
+body[data-only] .primary-button{width:auto;padding:0 18px}
+body[data-only] .action-row{margin:0}
+body[data-only] .grading-panel{grid-column:1;grid-row:2}
+body[data-only] .preview-area{grid-column:1;grid-row:3}
+body[data-only] .dock,body[data-only] .check-stack,body[data-only] .print-tip,body[data-only] .answer-section{display:none!important}

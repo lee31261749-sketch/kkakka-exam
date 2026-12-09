@@ -140,9 +140,11 @@
       updateScorePanel();
       return;
     }
-    const result = EXAM.compose({
+    const teacherOnly=$('#teacherOnly');
+    const result = EXAM.composeFocused({
       subjects:subjects,count:state.count,difficulty:state.difficulty,
-      seed:state.seed,hotOnly:$('#hotOnly').checked
+      seed:state.seed,hotOnly:$('#hotOnly').checked,
+      focusShare:teacherOnly ? (teacherOnly.checked ? 1 : 0.6) : 0
     });
     state.questions=result.questions || [];
     if (document.body.dataset.only && EXAM.PRINT_UNIT_END) state.questions.sort(function (a,b) { return printOrder(a)-printOrder(b); });
@@ -210,6 +212,10 @@
       const src=document.createElement('span'); src.className='print-source';
       src.textContent=question.page ? '프린트 '+question.page+'번째 장 · '+EXAM.PRINT_PAGES[question.page] : '교과서 보충 · '+question.unit;
       marks.prepend(src);
+    }
+    if (question.teacher) {
+      const pick=document.createElement('span'); pick.className='teacher-pick';
+      pick.textContent='⭐ 기가선생 찍어줌'; marks.prepend(pick);
     }
     block.append(marks);
 

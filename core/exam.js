@@ -222,7 +222,8 @@
         a: ansStr,
         wrong: wrongUniq,
         why: raw.why ? String(raw.why).trim() : ('정답은 ' + ansStr + '이다.'),
-        page: raw.page || null
+        page: raw.page || null,
+        teacher: Boolean(raw.teacher)
       };
       normalized.push(item);
       _factsBySubject[subjectKey].push(item);
@@ -603,9 +604,15 @@
         }
       })(normalized[idx], idx);
       // 학습지 쪽 번호(page)를 이 fact에서 나온 문제에 붙인다 — 기가 페이지가 프린트 순서로 정렬·표시
-      if (normalized[idx].page) gens.slice(genStart).forEach(function (g) {
-        var make = g.make, page = normalized[idx].page;
-        g.make = function (rng, level) { var q = make(rng, level); if (q) q.page = page; return q; };
+      if (normalized[idx].page || normalized[idx].teacher) gens.slice(genStart).forEach(function (g) {
+        var make = g.make, page = normalized[idx].page, teacher = normalized[idx].teacher;
+        if (teacher) g.focus = true;
+        g.make = function (rng, level) {
+          var q = make(rng, level);
+          if (q && page) q.page = page;
+          if (q && teacher) q.teacher = true;
+          return q;
+        };
       });
     }
 
@@ -703,9 +710,9 @@
       var sk = requestedSubjects[s];
       if (pools[sk]) continue;
       var allGens = _generators[sk] || [];
-      var eligible = hotOnly
-        ? allGens.filter(function (g) { return clampHot(g.hot) >= 3; })
-        : allGens.slice();
+      var eligible = allGens.filter(function (g) {
+        return (!hotOnly || clampHot(g.hot) >= 3) && (!opts.pick || opts.pick(g));
+      });
       if (eligible.length > 0) {
         pools[sk] = eligible;
         activeSubjects.push(sk);
@@ -896,8 +903,23 @@
     };
   }
 
+  // focusShare 비율만큼은 focus 생성기(선생님 찍어줌)에서, 나머지는 그 밖에서 뽑는다
+  function composeFocused(options) {
+    var opts = options || {};
+    var share = Number(opts.focusShare) || 0;
+    if (share <= 0) return compose(opts);
+    var seed = (opts.seed === undefined || opts.seed === null || opts.seed === '') ? normalizeSeed(undefined) : opts.seed;
+    var n = typeof opts.count === 'number' && isFinite(opts.count) ? Math.max(0, Math.floor(opts.count)) : 20;
+    var focus = compose(Object.assign({}, opts, { seed: seed, count: Math.round(n * Math.min(1, share)),
+      pick: function (g) { return g.focus; } }));
+    var rest = compose(Object.assign({}, opts, { seed: String(seed) + '-rest', count: n - focus.questions.length,
+      pick: function (g) { return !g.focus; } }));
+    return { seed: seed, questions: focus.questions.concat(rest.questions) };
+  }
+
   var EXAM = {
     SUBJECTS: SUBJECTS,
+    composeFocused: composeFocused,
     register: register,
     factBank: factBank,
     rng: rng,
